@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Card & Stat" subtitle="Structural surfaces and oversized proof numbers" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background:var(--paper); padding:28px; font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; align-items:start; }
+  h3 { font-family:var(--font-sans); font-weight:800; font-size:1.1rem; margin:.6rem 0 .4rem; color:var(--ink-900); }
+  p { margin:0; font-size:.9rem; line-height:1.5; color:var(--ink-600); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Card, Stat, Eyebrow } = window.SifrDesignSystem_ae19d6;
+  function Demo() {
+    return (
+      <div className="grid">
+        <Card variant="block">
+          <Eyebrow>Step 01</Eyebrow>
+          <h3>Plug the leak</h3>
+          <p>We audit every campaign and kill what bleeds budget.</p>
+        </Card>
+        <Card variant="default">
+          <Stat value="−38%" label="Avg drop in CPA · first 30 days" accent />
+        </Card>
+        <Card variant="ink">
+          <Stat value="3.4x" label="Return on ad spend" tone="inverse" />
+        </Card>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

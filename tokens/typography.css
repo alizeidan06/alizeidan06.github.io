@@ -1,0 +1,47 @@
+/* ===========================================================================
+   sifr — Typography tokens
+   V2: one premium sans family + one mono. The previous Anton/Archivo/Space Mono
+   stack made the page feel noisy and over-designed.
+   =========================================================================== */
+:root {
+  --font-display: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-sans:    'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* weights (Archivo) */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium:  500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fw-bold:    700; /* @kind font */
+  --fw-black:   900; /* @kind font */
+
+  /* fluid type scale — display is huge & condensed on purpose */
+  --fs-display-xl: clamp(3.5rem, 9vw, 7.5rem); /* @kind font */
+  --fs-display-lg: clamp(2.75rem, 6vw, 5rem); /* @kind font */
+  --fs-display-md: clamp(2rem, 4vw, 3.25rem); /* @kind font */
+
+  --fs-h1: clamp(2rem, 3.4vw, 2.85rem); /* @kind font */
+  --fs-h2: clamp(1.5rem, 2.4vw, 2rem); /* @kind font */
+  --fs-h3: 1.375rem; /* @kind font */
+  --fs-h4: 1.125rem; /* @kind font */
+
+  --fs-body-lg: 1.1875rem; /* @kind font */
+  --fs-body:    1rem; /* @kind font */
+  --fs-body-sm: 0.875rem; /* @kind font */
+  --fs-eyebrow: 0.75rem;   /* mono, uppercase, tracked @kind font */
+  --fs-micro:   0.6875rem; /* @kind font */
+
+  /* line heights */
+  --lh-tight:   0.92;  /* @kind font */
+  --lh-snug:    1.1; /* @kind font */
+  --lh-heading: 1.15; /* @kind font */
+  --lh-body:    1.6; /* @kind font */
+
+  /* tracking */
+  --ls-display: -0.01em; /* @kind font */
+  --ls-tight:   -0.02em; /* @kind font */
+  --ls-eyebrow: 0.10em;   /* was 0.18em — over-tracking hurt legibility of mono labels @kind font */
+  --fs-label:   0.75rem;  /* 12px — hard floor for ALL mono labels/eyebrows/kickers @kind font */
+  --ls-label:   0.10em;   /* max tracking for mono labels @kind font */
+  --ls-normal:  0; /* @kind font */
+}

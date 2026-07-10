@@ -1,0 +1,125 @@
+<!-- @dsCard group="Website" viewport="1280x760" name="Marketing site" subtitle="sifr homepage — hero, proof, comparison, testimonials, guarantee, FAQ, CTA" -->
+<!-- @startingPoint section="Website" subtitle="Full sifr marketing homepage" viewport="1280x760" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sifr — Stop buying leads that leak</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/logo-mark-ink.svg">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--signal-ink); }
+
+  section[id] { scroll-margin-top: 96px; }
+  .sifr-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* The "4D" depth field — a site-wide plane that leans/parallaxes toward the
+     cursor. Base vars are 0, so every surface sits flat and fully visible at
+     frame 0 (frozen-animation safe). useDepthField() only feeds these on
+     hover-capable, motion-tolerant devices. */
+  :root { --sifr-mx: 0; --sifr-my: 0; }
+  .sifr-4d { transform: perspective(1200px) rotateY(calc(var(--sifr-mx) * 2deg)) rotateX(calc(var(--sifr-my) * -2deg)); transform-style: preserve-3d; transition: transform .18s var(--ease-out); will-change: transform; }
+  .sifr-parallax { transform: translate3d(calc(var(--sifr-mx) * 12px), calc(var(--sifr-my) * 12px), 0); transition: transform .2s var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .sifr-4d, .sifr-parallax { transform: none !important; } }
+  @media (hover: none) { .sifr-4d, .sifr-parallax { transform: none !important; } }
+
+  .sifr-navlink { position: relative; }
+  .sifr-navlink::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 2px; background: var(--accent); transition: right .25s var(--ease-out); }
+  .sifr-navlink:hover::after { right: 0; }
+  .sifr-navlink:focus-visible, .sifr-faq-btn:focus-visible, .sifr-cmp-more:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 3px; border-radius: 2px; }
+
+  @keyframes sifr-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .sifr-marquee { animation: sifr-marquee 28s linear infinite; }
+  .sifr-marquee-wrap:hover .sifr-marquee { animation-play-state: paused; }
+
+  @keyframes sifr-pulse { 0% { box-shadow: 0 0 0 0 rgba(200,245,66,.6); } 70% { box-shadow: 0 0 0 8px rgba(200,245,66,0); } 100% { box-shadow: 0 0 0 0 rgba(200,245,66,0); } }
+  .sifr-pulse { animation: sifr-pulse 2s ease-out infinite; }
+
+  @keyframes sifr-spin { to { transform: rotate(360deg); } }
+  .sifr-spin { animation: sifr-spin 14s linear infinite; }
+
+  /* Block-shadow press physics — the brand's own 3D. Base state is fully
+     visible; hover/press are enhancement only (frame-0 safe). */
+  .sifr-btn-3d { transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out); }
+  .sifr-btn-3d:hover  { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink-900); }
+  .sifr-btn-3d:active { transform: translate(2px,2px);  box-shadow: 1px 1px 0 var(--ink-900); }
+
+  .sifr-cta-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(420px,560px); gap: clamp(28px,5vw,64px); align-items: center; }
+  .sifr-cta-copy { text-align: left; }
+  .sifr-cta-copy p { margin-left: 0 !important; margin-right: 0 !important; }
+  .sifr-cta-panel { justify-self: end; width: 100%; max-width: 560px; }
+
+  /* Compare table condenses on mobile only (4 rows + "+3 more" expander).
+     Desktop shows all 7 rows and hides the button. !important is required
+     because each row carries an inline display:grid that a plain class can't beat. */
+  .sifr-cmp-more { display: none !important; }
+  @media (max-width: 760px) {
+    .sifr-cmp-more { display: block !important; }
+    .sifr-cmp-extra { display: none !important; }
+    .sifr-cmp.expanded .sifr-cmp-extra { display: grid !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sifr-marquee, .sifr-pulse, .sifr-spin { animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 920px) {
+    .sifr-hero-grid { grid-template-columns: 1fr !important; }
+    .sifr-case, .sifr-writing, .sifr-guarantee, .sifr-founders, .sifr-filter-grid { grid-template-columns: 1fr !important; text-align: left; }
+    .sifr-cta-layout { grid-template-columns: 1fr !important; text-align: center; }
+    .sifr-cta-copy { text-align: center !important; }
+    .sifr-cta-copy p { margin-left: auto !important; margin-right: auto !important; }
+    .sifr-cta-panel { justify-self: center !important; }
+    .sifr-guarantee { justify-items: start; }
+    .sifr-guarantee-cta { justify-self: start; }
+    .sifr-founders > div:first-child { max-width: 320px; }
+    .sifr-t-grid, .sifr-footer-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+  @media (max-width: 760px) {
+    .sifr-desktop-nav { display: none !important; }
+    .sifr-cmp-head, .sifr-cmp-row { grid-template-columns: 1fr 1fr !important; }
+    .sifr-cmp-head > div:nth-child(1), .sifr-cmp-row > div:nth-child(1) { grid-column: 1 / -1; background: var(--paper-sunken); }
+    .sifr-steps { grid-template-columns: 1fr !important; }
+    .sifr-step { border-right: none !important; padding-left: 0 !important; border-top: 1.5px solid var(--border-hairline); }
+    .sifr-marquee { animation-duration: 40s; }
+  }
+  @media (max-width: 600px) {
+    .sifr-t-grid, .sifr-footer-grid, .sifr-cta-form { grid-template-columns: 1fr !important; }
+  }
+  /* Sticky mobile CTA bar only below 760px; keep desktop clear. */
+  .sifr-mobile-cta { display: none; }
+  @media (max-width: 760px) {
+    body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    #top { padding-bottom: calc(clamp(3rem,6vw,5rem) + 74px) !important; }
+    .sifr-mobile-cta { display: block; }
+  }
+  @media (min-width: 761px) { footer { padding-bottom: clamp(2.5rem,5vw,4rem) !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="site-v2.jsx" data-presets="react"></script>
+<script type="text/babel" data-presets="react">
+  const ready = () => !!(window.SifrSite && window.SifrSite.App && window.SifrShared);
+  function Mount() {
+    const [ok, setOk] = React.useState(ready());
+    React.useEffect(() => {
+      if (ready()) return;
+      const t = setInterval(() => { if (ready()) { setOk(true); clearInterval(t); } }, 40);
+      return () => clearInterval(t);
+    }, []);
+    return ok ? <window.SifrSite.App /> : null;
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Mount />);
+</script>
+</body>
+</html>

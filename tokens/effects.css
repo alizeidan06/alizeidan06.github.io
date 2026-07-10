@@ -1,0 +1,33 @@
+/* ===========================================================================
+   sifr — Effects: radius, borders, shadows, motion
+   Aesthetic: hard-edged, structural. Small radii, strong 1.5–2px ink borders,
+   minimal shadow (we use borders & offset blocks, not soft glows). The accent
+   provides energy; surfaces stay flat and confident.
+   =========================================================================== */
+:root {
+  /* radii — tight. The sparkle mark is sharp; UI echoes it. */
+  --radius-0: 0;
+  --radius-1: 4px;
+  --radius-2: 8px;     /* default control radius */
+  --radius-3: 14px;    /* cards */
+  --radius-pill: 999px;
+
+  /* borders */
+  --border-w:   1.5px;
+  --border-w-2: 2px;    /* loud / emphasis */
+
+  /* shadows — used sparingly. Mostly we use a hard "offset block" shadow. */
+  --shadow-sm:   0 1px 2px rgba(11,11,12,0.06);
+  --shadow-card: 0 2px 0 rgba(11,11,12,0.04), 0 8px 24px -12px rgba(11,11,12,0.18);
+  --shadow-pop:  0 18px 50px -20px rgba(11,11,12,0.30);
+  /* signature: hard offset block (no blur) — for primary CTAs & callout cards */
+  --shadow-block:    5px 5px 0 var(--ink-900);
+  --shadow-block-sm: 3px 3px 0 var(--ink-900);
+
+  /* motion */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur:      200ms; /* @kind other */
+  --dur-slow: 420ms; /* @kind other */
+}

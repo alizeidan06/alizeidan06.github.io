@@ -1,0 +1,35 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Inputs" subtitle="Lead-capture fields with mono labels and lime focus ring" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background:var(--paper); padding:28px; font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Input, Button } = window.SifrDesignSystem_ae19d6;
+  function Demo() {
+    return (
+      <div className="grid">
+        <Input label="Work email" type="email" placeholder="you@company.com" hint="Where we send the plan." />
+        <Input label="Monthly ad spend" placeholder="$25,000" error="Required" />
+        <Input label="Company" placeholder="sifr co." defaultValue="Acme DTC" />
+        <div style={{display:'flex',alignItems:'flex-end'}}>
+          <Button variant="primary" size="md" full>Send me the plan →</Button>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

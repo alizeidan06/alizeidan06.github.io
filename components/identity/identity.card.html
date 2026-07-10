@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="700x230" name="Eyebrow & Badge" subtitle="Mono kickers and uppercase status pills" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background:var(--paper); padding:28px; font-family:var(--font-sans); }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px; }
+  .dark { background:var(--ink-900); padding:16px 20px; border-radius:10px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Eyebrow, Badge } = window.SifrDesignSystem_ae19d6;
+  function Demo() {
+    return (
+      <div>
+        <div className="row">
+          <Eyebrow>Meta ads · done-for-you</Eyebrow>
+          <Eyebrow mark={false}>The system</Eyebrow>
+          <span className="dark"><Eyebrow tone="inverse">Proof · 2026</Eyebrow></span>
+        </div>
+        <div className="row">
+          <Badge variant="signal">New</Badge>
+          <Badge variant="solid">Beta</Badge>
+          <Badge variant="outline">Meta ads</Badge>
+          <Badge variant="positive">−38% CPA</Badge>
+          <Badge variant="negative">Wasted spend</Badge>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

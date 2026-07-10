@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x180" name="Logo — the sparkle mark" subtitle="One glyph, two tones. Ink on paper, paper on ink." -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);display:flex}
+  .pane{flex:1;display:flex;align-items:center;gap:18px;padding:28px}
+  .light{background:var(--paper)}
+  .dark{background:var(--ink-900)}
+  img{width:60px;height:60px}
+  .wm{display:flex;flex-direction:column;gap:3px}
+  .name{font-family:var(--font-display);font-size:34px;letter-spacing:.02em;text-transform:lowercase;line-height:1}
+  .tag{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+</style></head><body>
+  <div class="pane light">
+    <img src="../assets/logo-mark-ink.svg" alt="sifr mark">
+    <div class="wm"><span class="name" style="color:var(--ink-900)">sifr</span><span class="tag" style="color:var(--ink-400)">Meta ads · scaled</span></div>
+  </div>
+  <div class="pane dark">
+    <img src="../assets/logo-mark-paper.svg" alt="sifr mark">
+    <div class="wm"><span class="name" style="color:var(--paper)">sifr</span><span class="tag" style="color:var(--signal-500)">Meta ads · scaled</span></div>
+  </div>
+</body></html>

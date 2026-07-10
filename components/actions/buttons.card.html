@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Buttons" subtitle="Direct-response CTAs — lime block, ink, outline, ghost" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background:var(--paper); padding:28px; font-family:var(--font-sans); }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+  .row:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Button } = window.SifrDesignSystem_ae19d6;
+  const Arrow = () => <span style={{fontFamily:'var(--font-mono)',fontWeight:700}}>→</span>;
+  function Demo() {
+    return (
+      <div>
+        <div className="row">
+          <Button variant="primary" size="lg" iconRight={<Arrow/>}>Get my free plan</Button>
+          <Button variant="ink" size="lg">Book the teardown</Button>
+          <Button variant="outline" size="lg">See proof</Button>
+          <Button variant="ghost" size="lg">Learn more</Button>
+        </div>
+        <div className="row">
+          <Button variant="primary" size="md">Medium</Button>
+          <Button variant="primary" size="sm">Small</Button>
+          <Button variant="ink" size="md">Ink</Button>
+          <Button variant="outline" size="md">Outline</Button>
+          <Button variant="primary" size="md" disabled>Disabled</Button>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

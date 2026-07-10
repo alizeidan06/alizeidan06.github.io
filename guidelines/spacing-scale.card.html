@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Spacing scale" subtitle="8px base rhythm — 4 → 160px" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;background:var(--paper);padding:24px;font-family:var(--font-mono)}
+  .row{display:flex;align-items:flex-end;gap:14px}
+  .item{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .bar{background:var(--ink-900);border-radius:3px}
+  .bar.acc{background:var(--signal-500);border:1.5px solid var(--ink-900)}
+  .l{font-size:10px;font-weight:700;color:var(--ink-500)}
+</style></head><body>
+  <div class="row">
+    <div class="item"><div class="bar" style="width:4px;height:4px"></div><span class="l">1·4</span></div>
+    <div class="item"><div class="bar" style="width:8px;height:8px"></div><span class="l">2·8</span></div>
+    <div class="item"><div class="bar" style="width:16px;height:16px"></div><span class="l">4·16</span></div>
+    <div class="item"><div class="bar" style="width:24px;height:24px"></div><span class="l">5·24</span></div>
+    <div class="item"><div class="bar acc" style="width:32px;height:32px"></div><span class="l">6·32</span></div>
+    <div class="item"><div class="bar" style="width:48px;height:48px"></div><span class="l">7·48</span></div>
+    <div class="item"><div class="bar" style="width:64px;height:64px"></div><span class="l">8·64</span></div>
+    <div class="item"><div class="bar" style="width:96px;height:96px"></div><span class="l">9·96</span></div>
+  </div>
+</body></html>

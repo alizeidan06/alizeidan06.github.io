@@ -1,0 +1,14 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Elevation" subtitle="Hard offset block is the signature; soft shadow for floating UI" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;background:var(--paper);padding:30px 24px;font-family:var(--font-mono);display:flex;gap:34px;align-items:center}
+  .item{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .box{width:120px;height:64px;background:var(--paper-raised);border:2px solid var(--ink-900);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .soft{border:1.5px solid var(--ink-200);box-shadow:var(--shadow-card)}
+  .l{font-size:10px;font-weight:700;color:var(--ink-500);text-align:center}
+</style></head><body>
+  <div class="item"><div class="box" style="box-shadow:var(--shadow-block)"></div><span class="l">block · 5px 5px 0<br>CTAs · callouts</span></div>
+  <div class="item"><div class="box" style="box-shadow:var(--shadow-block-sm)"></div><span class="l">block-sm · 3px 3px 0</span></div>
+  <div class="item"><div class="box soft"></div><span class="l">soft card<br>floating UI</span></div>
+</body></html>

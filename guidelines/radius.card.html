@@ -1,0 +1,15 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Radius" subtitle="Tight, hard-edged — echoes the sharp mark" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;background:var(--paper);padding:24px;font-family:var(--font-mono);display:flex;gap:18px;align-items:flex-end}
+  .item{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .box{width:84px;height:64px;background:var(--paper-raised);border:1.5px solid var(--ink-900)}
+  .l{font-size:10px;font-weight:700;color:var(--ink-500)}
+</style></head><body>
+  <div class="item"><div class="box" style="border-radius:var(--radius-0)"></div><span class="l">0 · sharp</span></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-1)"></div><span class="l">1 · 4px</span></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-2)"></div><span class="l">2 · 8px control</span></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-3)"></div><span class="l">3 · 14px card</span></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-pill);width:64px"></div><span class="l">pill</span></div>
+</body></html>
